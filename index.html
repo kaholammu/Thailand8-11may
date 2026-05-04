@@ -1,0 +1,75 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>我的曼谷旅遊規劃</title>
+    <link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css" />
+    <style>
+        body { font-family: sans-serif; background: #f4f4f9; margin: 0; padding: 15px; line-height: 1.6; }
+        .card { background: white; border-radius: 12px; padding: 15px; margin-bottom: 15px; box-shadow: 0 2px 5px rgba(0,0,0,0.1); }
+        h1 { color: #2c3e50; text-align: center; }
+        .day-title { color: #e67e22; border-bottom: 2px solid #e67e22; padding-bottom: 5px; margin-top: 0; }
+        #map { height: 250px; border-radius: 12px; margin-bottom: 15px; z-index: 1; }
+        .budget-tag { background: #27ae60; color: white; padding: 2px 8px; border-radius: 4px; font-size: 0.8em; float: right; }
+        .note { font-size: 0.9em; color: #666; background: #f9f9f9; padding: 10px; border-left: 4px solid #3498db; margin: 10px 0; }
+        .btn-nav { display: inline-block; padding: 5px 10px; background: #3498db; color: white; text-decoration: none; border-radius: 5px; font-size: 0.8em; margin-top: 5px; }
+        hr { border: 0; border-top: 1px solid #eee; margin: 15px 0; }
+    </style>
+</head>
+<body>
+
+    <h1>🇹🇭 曼谷旅遊行程</h1>
+    <div id="map"></div>
+    <div id="itinerary"></div>
+
+    <script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js"></script>
+    <script>
+        const travelData = [
+            {
+                day: "Day 1: 文化之夜 🥊",
+                spots: [
+                    { name: "Rajadamnern Stadium", lat: 13.757, lng: 100.509, note: "歷史最悠久的泰拳場，現場氛圍超炸！", budget: "2000 THB" }
+                ]
+            },
+            {
+                day: "Day 2: 祈福與河景 ✈️",
+                spots: [
+                    { name: "Erawan Shrine (四面佛)", lat: 13.744, lng: 100.540, note: "下午先去祈福，真的很多人還願", budget: "500 THB" },
+                    { name: "ICONSIAM", lat: 13.728, lng: 100.510, note: "傍晚看日落+逛街", budget: "1000 THB" }
+                ]
+            },
+            {
+                day: "Day 3: 文青走街 ☕",
+                spots: [
+                    { name: "Song Wat Road", lat: 13.738, lng: 100.507, note: "拍復古街景，推薦 Holiday Pastry", budget: "800 THB" },
+                    { name: "Chinatown (唐人街)", lat: 13.741, lng: 100.502, note: "晚上吃到爆", budget: "600 THB" }
+                ]
+            },
+            {
+                day: "Day 4: 森林系放鬆 🌿",
+                spots: [
+                    { name: "Baan Suan Sathorn", lat: 13.712, lng: 100.545, note: "拍照像在熱帶雨林", budget: "400 THB" },
+                    { name: "Bubble in the Forest", lat: 13.784, lng: 100.273, note: "超夢幻水上咖啡廳", budget: "700 THB" }
+                ]
+            }
+        ];
+
+        const map = L.map('map').setView([13.75, 100.51], 11);
+        L.tileLayer('https://{s}.tile.openstreetmap.org/{z}/{x}/{y}.png').addTo(map);
+
+        const container = document.getElementById('itinerary');
+        travelData.forEach(dayInfo => {
+            let html = '<div class="card"><h2 class="day-title">' + dayInfo.day + '</h2>';
+            dayInfo.spots.forEach(spot => {
+                html += '<div><strong>' + spot.name + '</strong><span class="budget-tag">' + spot.budget + '</span>' +
+                        '<div class="note">' + spot.note + '</div>' +
+                        '<a class="btn-nav" href="https://www.google.com/maps?q=' + spot.lat + ',' + spot.lng + '" target="_blank">📍 Google Maps 導航</a></div><hr>';
+                L.marker([spot.lat, spot.lng]).addTo(map).bindPopup(spot.name);
+            });
+            html += '</div>';
+            container.innerHTML += html;
+        });
+    </script>
+</body>
+</html>
